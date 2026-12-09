@@ -1,0 +1,112 @@
+import Link from "next/link";
+
+const aboutImages = {
+    left: ["about-1-left-1.jpg", "about-1-left-2.jpg"],
+    middle: "about-1-middle.jpg",
+    right: ["about-1-right-1.jpg", "about-1-right-2.jpg"],
+};
+
+const features = [
+    {
+        title: "Quality Services",
+        description: "Thoughtful guidance at every step of your property journey.",
+    },
+    {
+        title: "Client Feedback",
+        description: "We listen carefully and shape our approach around your needs.",
+    },
+    {
+        title: "Space for Belonging",
+        description: "Find a property that feels right for the way you want to live.",
+    },
+    {
+        title: "Personal Guidance",
+        description: "Clear, personal support from the first conversation onward.",
+    },
+];
+
+export default function AboutSection() {
+  return (
+    <section className="about-1-wrapper space overflow-hidden" id="about-sec">
+            <div className="shape-mockup" data-bottom="0" data-left="0">
+                <img src="/assets/img/icon/about-2-shape.png" alt="" />
+            </div>
+            <div className="shape-mockup spin d-none d-lg-block" data-bottom="11%" data-left="5%">
+                <img src="/assets/img/icon/circle-start.png" alt="" />
+            </div>
+            <div className="container">
+                <div className="row gy-40 gx-70 justify-content-center">
+                    <div className="col-xl-7">
+                        <div className="img-box1 about-1 fadeinup wow" data-wow-duration="1.5s" data-wow-delay="0.3s">
+                            <div className="about-logo-wrap-2">
+                                <div className="logo-icon-wrap">
+                                    <div className="logo-icon">
+                                        <img src="/assets/img/icon/logo-circle-icon.png" alt="" />
+                                    </div>
+                                    <div className="logo-icon-wrap__text">
+                                        <span className="logo-animation">PPS Group of Reality</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="about-left">
+                                {aboutImages.left.map((image, index) => (
+                                    <div className={`img-box${index === 1 ? " small" : ""}`} key={image}>
+                                        <img src={`/assets/img/about/${image}`} alt="PPS property" />
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="about-middle">
+                                <img className="tilt-active" src={`/assets/img/about/${aboutImages.middle}`} alt="PPS property" />
+                            </div>
+                            <div className="about-right">
+                                {aboutImages.right.map((image, index) => (
+                                    <div className={`img-box ${index === 0 ? "small" : "big"}`} key={image}>
+                                        <img src={`/assets/img/about/${image}`} alt="PPS property" />
+                                    </div>
+                                ))}
+                            </div>
+            </div>
+                    </div>
+                    <div className="col-xl-5">
+                        <div className="title-area text-left mb-50">
+                            <p className="sub-title text-anime-style-1"><span className="double-line" /> About Us</p>
+                            <h2 className="sec-title text-anime-style-2">Discover Our Luxury Property, with Full Amenities</h2>
+                            <p className="sec-text text-anime-style-3">
+                                Simply scan the QR code on the right with your phone’s camera, then click the prompt to open the app download page.
+                            </p>
+                        </div>
+                        <div className="row gy-40 gx-60 mb-4">
+                            {features.map((feature, index) => (
+                                <div className="col-lg-6 col-md-6 fadeinup wow" data-wow-delay={`.${(index + 1) * 2}s`} key={feature.title}>
+                                    <div className="about-1-item">
+                                        <div className="icon">
+                                            <img src={`/assets/img/icon/about-1-${index + 1}.svg`} alt="" />
+                                        </div>
+                                        <div className="content">
+                                            <h3 className="box-title">{feature.title}</h3>
+                                            <p className="box-text">{feature.description}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="row">
+                            <div className="col-lg-12">
+                                <div className="about-bottom-wrap fadeinup wow" data-wow-delay=".9s">
+                                    <Link href="/about-us" className="th-btn bg-black pill">More About Us</Link>
+                                    <div className="about1-call-wrapper">
+                                        <div className="icon"><i className="fa-regular fa-phone" /></div>
+                                        <div className="content">
+                                            <p>Free Consulting</p>
+                                            <a href="tel:+918700003499" className="link">+91 8700003499</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        </div>
+            </div>
+    </section>
+  );
+}

@@ -3,9 +3,21 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "property",
+  title: "Properties in Noida",
   description:
-    "Explore residential, commercial, and land and investment property guidance from PPS Group of Reality.",
+    "Explore apartments, builder flats, land, townhouses, villas, penthouses and commercial properties in Noida with PPS Group of Realty.",
+  keywords: [
+    "properties in Noida",
+    "apartments for sale",
+    "builder flats",
+    "plots in Noida",
+  ],
+  openGraph: {
+    title: "Properties in Noida | PPS Group of Realty",
+    description:
+      "Browse verified residential and commercial property options across Noida and nearby areas.",
+    type: "website",
+  },
 };
 
 const property = [

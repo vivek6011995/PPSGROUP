@@ -5,8 +5,20 @@ import ContactInquiryForm from "../components/ContactInquiryForm";
 import { contactInquiryFields, contactPageContent } from "../strings";
 
 export const metadata: Metadata = {
-  title: "Contact us",
-  description: "Start a conversation with PPS Group of Reality about your next property move.",
+  title: "Contact Real Estate Experts",
+  description:
+    "Contact PPS Group of Realty in Noida for apartments, villas, plots, commercial properties and property investment guidance.",
+  keywords: [
+    "contact property consultant Noida",
+    "PPS Group of Realty contact",
+    "real estate enquiry Noida",
+  ],
+  openGraph: {
+    title: "Contact PPS Group of Realty",
+    description:
+      "Speak with our property experts in Noida about buying, selling or investing.",
+    type: "website",
+  },
 };
 
 export default function ContactUsPage() {

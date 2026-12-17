@@ -5,8 +5,20 @@ import { galleryFilters } from "../strings";
 import GalleryFilterTabs from "./GalleryFilterTabs";
 
 export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Browse the PPS Group of Reality property gallery.",
+  title: "Property Gallery",
+  description:
+    "View residential, commercial, land and investment property images from PPS Group of Realty in Noida.",
+  keywords: [
+    "PPS Group of Realty gallery",
+    "property photos Noida",
+    "Noida apartment gallery",
+  ],
+  openGraph: {
+    title: "Property Gallery | PPS Group of Realty",
+    description:
+      "Explore property photos and project options across Noida and nearby locations.",
+    type: "website",
+  },
 };
 
 export default function Gallery() {

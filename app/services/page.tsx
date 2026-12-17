@@ -3,9 +3,21 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Real Estate Services",
   description:
-    "Explore residential, commercial, and land and investment property guidance from PPS Group of Reality.",
+    "Get property buying, investment, resale, rental and renovation support from PPS Group of Realty in Noida.",
+  keywords: [
+    "real estate services Noida",
+    "property buying service",
+    "property investment advisor",
+    "resale property service",
+  ],
+  openGraph: {
+    title: "Real Estate Services | PPS Group of Realty",
+    description:
+      "Professional, transparent property services from search and site visits to documentation and possession.",
+    type: "website",
+  },
 };
 
 const services = [

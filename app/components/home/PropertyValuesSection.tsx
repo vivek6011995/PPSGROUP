@@ -1,7 +1,7 @@
 
 const stats = [
     {
-        value: 28,
+        value: 25,
         suffix: "+",
         label: "Years of Business",
         icon: "/assets/img/icon/counter-icon-1-1.svg",
@@ -9,7 +9,7 @@ const stats = [
         delay: ".2s",
     },
     {
-        value: 58,
+        value: 600,
         suffix: "+",
         label: "Properties Sold",
         icon: "/assets/img/icon/counter-icon-1-2.svg",
@@ -17,7 +17,7 @@ const stats = [
         delay: ".4s",
     },
     {
-        value: 25,
+        value: 1,
         suffix: "k",
         label: "5 Star Reviews",
         icon: "/assets/img/icon/counter-icon-1-3.svg",
@@ -25,7 +25,7 @@ const stats = [
         delay: ".6s",
     },
     {
-        value: 98,
+        value: 99,
         suffix: "%",
         label: "Happy Customers",
         icon: "/assets/img/icon/counter-icon-1-4.svg",

@@ -10565,7 +10565,7 @@ ol.wp-block-rss {
 .footer-all-widget-wrapper .footer-right-wrap .footer-item-wrap {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1.15fr;
-    gap: 50px
+    gap: 30px
 }
 
 @media (max-width: 1199px) {

@@ -20,6 +20,11 @@ export async function generateMetadata({ params }: BlogArticlePageProps): Promis
   return {
     title: article.title,
     description: article.excerpt,
+    openGraph: {
+      title: `${article.title} | PPS Group of Realty`,
+      description: article.excerpt,
+      type: "article",
+    },
   };
 }
 

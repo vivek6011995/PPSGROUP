@@ -6,20 +6,20 @@ const aboutImages = {
 
 const features = [
     {
-        title: "Property Buying Support",
-        description: "Compare apartments, builder flats, plots, and other property options.",
+        title: "Strong Market Insights",
+        description: "Our team analyzes real estate trends, industry developments, and market opportunities.",
     },
     {
-        title: "Rentals and Resale",
-        description: "Get practical help when searching for a flat or planning a resale.",
+        title: "Verified Property Choices",
+        description: "Explore exclusive and RERA-approved residential and commercial properties.",
     },
     {
-        title: "Interior Design",
-        description: "Explore design guidance for making your flat work better for you.",
+        title: "Hassle-Free Buying",
+        description: "Receive support with requirements, site visits, documentation, and every stage of the journey.",
     },
     {
-        title: "Personal Guidance",
-        description: "Clear, personal support from the first conversation onward.",
+        title: "Confident Investments",
+        description: "Make rewarding property decisions with honest guidance and professional expertise.",
     },
 ];
 
@@ -42,7 +42,7 @@ export default function AboutSection() {
                                         <img src="/assets/img/icon/logo-circle-icon.png" alt="" />
                                     </div>
                                     <div className="logo-icon-wrap__text">
-                                        <span className="logo-animation">PPS Group of Reality</span>
+                                        <span className="logo-animation">PPS Group of Realty</span>
                                     </div>
                                 </div>
                             </div>
@@ -68,15 +68,21 @@ export default function AboutSection() {
                     <div className="col-xl-5">
                         <div className="title-area text-left mb-50">
                             <p className="sub-title text-anime-style-1"><span className="double-line" /> About Us</p>
-                            <h2 className="sec-title text-anime-style-2">Property Guidance for Your Next Move</h2>
+                            <h2 className="sec-title text-anime-style-2">About PPS Group</h2>
                             <p className="sec-text text-anime-style-3">
-                                With over 25 years of experience in real estate, PPS Group of Reality helps people explore property options and plan their next move.
+                                With over 25 years of experience in the real estate sector, PPS Group of Realty stands as a trusted name in delivering reliable, transparent, and customer-focused property solutions.
                             </p>
                             <p className="sec-text">
-                                Our listings include apartments, builder flats, land and plots, townhouses, penthouses, cottages, Kawasaki properties, and industrial spaces.
+                                We help individuals, families, and investors find the right property across residential properties, premium apartments, luxury villas, and strategically located plots in Noida and the surrounding regions.
                             </p>
                             <p className="sec-text">
-                                Whether you are buying a flat, looking for a rental, considering a resale, or planning an interior design project, our team can help you understand your options and next steps.
+                                From property selection and site visits to documentation and final possession, our experienced team ensures a smooth, transparent, and hassle-free journey.
+                            </p>
+                            <p className="sec-text">
+                                <strong>Our Mission:</strong> To make property buying and investing simple, secure, and rewarding through quality real estate solutions built on trust, transparency, and long-term relationships.
+                            </p>
+                            <p className="sec-text">
+                                <strong>Our Vision:</strong> To become a leading real estate brand recognized for excellence, integrity, customer satisfaction, and innovative property solutions.
                             </p>
                         </div>
                         <div className="row gy-30 gx-60 mb-4">

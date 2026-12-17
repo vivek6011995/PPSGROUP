@@ -70,9 +70,9 @@ export default function AboutSection() {
                     <div className="col-xl-5">
                         <div className="title-area text-left mb-50">
                             <p className="sub-title text-anime-style-1"><span className="double-line" /> About Us</p>
-                            <h2 className="sec-title text-anime-style-2">Discover Our Luxury Property, with Full Amenities</h2>
+                            <h2 className="sec-title text-anime-style-2">PPS Group of Realty – Your Dreams, Our Commitment, A Foundation of Trust.</h2>
                             <p className="sec-text text-anime-style-3">
-                                Simply scan the QR code on the right with your phone’s camera, then click the prompt to open the app download page.
+                               ith over 25 years of experience in the real estate sector, <b> PPS Group of Realty </b> stands as a trusted name in delivering reliable, transparent, and customer-focused property solutions. We are committed to helping individuals, families, and investors find the right property that perfectly matches their needs, lifestyle, and investment goals.
                             </p>
                         </div>
                         <div className="row gy-40 gx-60 mb-4">
@@ -93,7 +93,7 @@ export default function AboutSection() {
                         <div className="row">
                             <div className="col-lg-12">
                                 <div className="about-bottom-wrap fadeinup wow" data-wow-delay=".9s">
-                                    <Link href="/about-us" className="th-btn bg-black pill">More About Us</Link>
+                                    <Link href="/about-us" className="th-btn bg-black pill">Learn about PPS Group of Realty</Link>
                                     <div className="about1-call-wrapper">
                                         <div className="icon"><i className="fa-regular fa-phone" /></div>
                                         <div className="content">

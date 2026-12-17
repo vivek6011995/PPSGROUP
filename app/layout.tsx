@@ -5,12 +5,19 @@ import LegacyAssets from "./components/LegacyAssets";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL || "https://ppsgroupnoida.com"),
   title: {
-    default: "PPS Group of Reality | Property, with purpose",
-    template: "%s | PPS Group of Reality",
+    default: "PPS Group of Realty | Trusted Real Estate in Noida",
+    template: "%s | PPS Group of Realty",
   },
   description:
-    "Thoughtful real estate guidance for the places, people, and possibilities shaping what comes next.",
+    "PPS Group of Realty offers verified apartments, villas, residential properties and plots in Noida with transparent, customer-focused real estate guidance.",
+  openGraph: {
+    title: "PPS Group of Realty | Trusted Real Estate in Noida",
+    description:
+      "Verified apartments, villas, residential properties and plots with transparent real estate guidance.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

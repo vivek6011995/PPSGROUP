@@ -160,7 +160,7 @@ export default function ExploreCitesSection({ property }: { property: ExplorePro
                                               <li><span className="icon"><Image src="/assets/img/icon/sqft.svg" alt="" width={16} height={16} /></span>{property.areaSqFt} sqft</li>
                                         </ul>
                                         <div className="property-bottom">
-                                            <Link className="th-btn sm style3 pill" href={property.href}>View More</Link>
+                                            <Link className="th-btn sm style3 pill" href={property.href} aria-label={`Explore ${property.title}`}>Explore property</Link>
                                         </div>
                                     </div>
                                 </div>

@@ -135,8 +135,12 @@ export default function HomeBlogSection({
                         <Link href={`/blog/${article.slug}`}>{article.title}</Link>
                       </h3>
                       <p className="box-text">{article.excerpt}</p>
-                      <Link href={`/blog/${article.slug}`} className="th-btn pill style3">
-                        Read More
+                      <Link
+                        href={`/blog/${article.slug}`}
+                        className="th-btn pill style3"
+                        aria-label={`Read ${article.title}`}
+                      >
+                        Read {article.category} article
                       </Link>
                     </div>
                   </article>

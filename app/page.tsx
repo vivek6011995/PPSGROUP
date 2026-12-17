@@ -25,8 +25,24 @@ import {
 } from "./strings";
 
 export const metadata: Metadata = {
-  title: "Home",
-  description: "Find a place for what comes next with PPS Group of Reality.",
+  title: {
+    absolute: "PPS Group of Realty | Apartments, Villas & Plots in Noida",
+  },
+  description:
+    "Explore verified apartments, luxury villas, residential properties and plots in Noida with PPS Group of Realty. Get trusted real estate guidance from property selection to possession.",
+  keywords: [
+    "PPS Group of Realty",
+    "real estate in Noida",
+    "apartments in Noida",
+    "villas in Noida",
+    "plots in Noida",
+  ],
+  openGraph: {
+    title: "PPS Group of Realty | Apartments, Villas & Plots in Noida",
+    description:
+      "Trusted real estate solutions in Noida for apartments, villas, residential properties and plots.",
+    type: "website",
+  },
 };
 
 export default function Home() {

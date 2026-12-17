@@ -13,8 +13,20 @@ import {
 import PropertyValuesSection from "../components/home/PropertyValuesSection";
 
 export const metadata: Metadata = {
-  title: "About us",
-  description: "Meet PPS Group of Reality and discover our people-first approach to property.",
+  title: "About PPS Group of Realty",
+  description:
+    "Discover PPS Group of Realty's 25+ years of real estate experience, trusted property services, and customer-first approach in Noida.",
+  keywords: [
+    "PPS Group of Realty",
+    "about real estate company Noida",
+    "trusted property consultant Noida",
+  ],
+  openGraph: {
+    title: "About PPS Group of Realty",
+    description:
+      "Trusted real estate guidance, verified properties, and 25+ years of experience in Noida.",
+    type: "website",
+  },
 };
 
 export default function AboutUsPage() {

@@ -24,7 +24,12 @@ export async function generateMetadata({
 
   return {
     title: page.title,
-    description: page.description,
+    description: `${page.description} Find verified options and expert guidance from PPS Group of Realty in Noida.`,
+    openGraph: {
+      title: `${page.title} in Noida | PPS Group of Realty`,
+      description: `${page.description} Discover options with trusted property guidance.`,
+      type: "website",
+    },
   };
 }
 

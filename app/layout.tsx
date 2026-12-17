@@ -6,6 +6,17 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "https://ppsgroupofrealty.com"),
+  icons: {
+    icon: [
+      { url: "/assets/img/favicon.ico", type: "image/x-icon" },
+      {
+        url: "/assets/img/favicon-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      { url: "/assets/img/favicon.png", type: "image/png" },
+    ],
+  },
   title: {
     default: "PPS Group of Realty | Trusted Real Estate in Noida",
     template: "%s | PPS Group of Realty",
@@ -13,10 +24,20 @@ export const metadata: Metadata = {
   description:
     "PPS Group of Realty offers verified apartments, villas, residential properties and plots in Noida with transparent, customer-focused real estate guidance.",
   openGraph: {
+    siteName: "PPS Group of Realty",
     title: "PPS Group of Realty | Trusted Real Estate in Noida",
     description:
       "Verified apartments, villas, residential properties and plots with transparent real estate guidance.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PPS Group of Realty | Trusted Real Estate in Noida",
+    description:
+      "Verified apartments, villas, residential properties and plots with transparent real estate guidance.",
+    images: [
+      `${process.env.SITE_URL || "https://ppsgroupofrealty.com"}/opengraph-image`,
+    ],
   },
 };
 

@@ -5,7 +5,7 @@ import LegacyAssets from "./components/LegacyAssets";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "https://ppsgroupnoida.com"),
+  metadataBase: new URL(process.env.SITE_URL || "https://ppsgroupofrealty.com"),
   title: {
     default: "PPS Group of Realty | Trusted Real Estate in Noida",
     template: "%s | PPS Group of Realty",

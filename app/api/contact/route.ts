@@ -71,7 +71,7 @@ export async function POST(request: Request) {
   const port = Number(process.env.SMTP_PORT);
   const user = process.env.SMTP_USER;
   const password = process.env.SMTP_PASS?.replace(/\s+/g, "");
-  const recipient = process.env.CONTACT_EMAIL_TO;
+  const recipient = process.env.CONTACT_EMAIL || process.env.CONTACT_EMAIL_TO;
   const sender = process.env.CONTACT_EMAIL_FROM || user;
 
   if (!host || !Number.isInteger(port) || !user || !password || !recipient || !sender) {
@@ -84,7 +84,7 @@ export async function POST(request: Request) {
   const transporter = nodemailer.createTransport({
     host,
     port,
-    secure: process.env.SMTP_SECURE === "true",
+    secure: true,
     auth: { user, pass: password },
   });
 
@@ -98,17 +98,70 @@ export async function POST(request: Request) {
     ["Subject", values.subject],
     ["Message", values.message || "Not provided"],
   ] as const;
+  const textBody = [
+    "NEW PROPERTY INQUIRY",
+    "A visitor submitted an inquiry through the PPS Group of Realty website.",
+    "",
+    ...details.map(([label, value]) => `${label}: ${value}`),
+    "",
+    "Reply to this email to contact the enquirer.",
+  ].join("\n");
+  const detailRows = details
+    .map(
+      ([label, value], index) => `
+        <tr style="background-color:${index % 2 === 0 ? "#f8fafc" : "#ffffff"}">
+          <td style="width: 34%; padding: 12px 14px; border-bottom: 1px solid #e8edf2; color: #64748b; font-size: 13px; font-weight: 700; vertical-align: top;">${escapeHtml(label)}</td>
+          <td style="padding: 12px 14px; border-bottom: 1px solid #e8edf2; color: #172033; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; vertical-align: top;">${escapeHtml(value).replaceAll("\n", "<br>")}</td>
+        </tr>`,
+    )
+    .join("");
+  const htmlBody = `
+    <!doctype html>
+    <html lang="en">
+      <body style="margin:0; padding:24px 12px; background-color:#f1f5f9; color:#172033; font-family:Arial, Helvetica, sans-serif;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+          <tr>
+            <td align="center">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px; border:1px solid #e2e8f0; border-radius:12px; background-color:#ffffff; border-collapse:separate; overflow:hidden;">
+                <tr>
+                  <td style="padding:24px 28px; background-color:#14263d; color:#ffffff;">
+                    <p style="margin:0 0 6px; color:#f2c14e; font-size:12px; font-weight:700; letter-spacing:1.5px;">PPS GROUP OF REALTY</p>
+                    <p style="margin:0; color:#ffffff; font-size:14px;">Website enquiry notification</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:26px 28px 12px;">
+                    <h1 style="margin:0 0 8px; color:#14263d; font-size:22px; line-height:1.3;">New property inquiry</h1>
+                    <p style="margin:0; color:#64748b; font-size:14px; line-height:1.6;">A visitor submitted an inquiry through your website. Review the details below and reply to this email to contact them.</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 28px 28px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e8edf2; border-collapse:collapse;">
+                      ${detailRows}
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:16px 28px; border-top:1px solid #e8edf2; color:#64748b; font-size:12px; line-height:1.6;">
+                    This notification was sent from the PPS Group of Realty website contact form.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </body>
+    </html>`;
 
   try {
     await transporter.sendMail({
-      from: sender,
+      from: { name: "PPS Group of Realty", address: sender },
       to: recipient,
       replyTo: values.email,
-      subject: "New property inquiry from the PPS website",
-      text: details.map(([label, value]) => `${label}:\n${value}`).join("\n\n"),
-      html: `<h2>New property inquiry</h2><dl>${details
-        .map(([label, value]) => `<dt><strong>${escapeHtml(label)}</strong></dt><dd>${escapeHtml(value).replaceAll("\n", "<br>")}</dd>`)
-        .join("")}</dl>`,
+      subject: "New property inquiry | PPS Group of Realty",
+      text: textBody,
+      html: htmlBody,
     });
   } catch (error) {
     console.error("Contact inquiry email failed:", error);
@@ -119,7 +172,7 @@ export async function POST(request: Request) {
       error.responseCode === 534
     ) {
       return Response.json(
-        { message: "Gmail rejected the login. Set a fresh Google App Password in the local SMTP settings." },
+        { message: "The SMTP server rejected the login. Check the mailbox credentials in the SMTP settings." },
         { status: 503 },
       );
     }

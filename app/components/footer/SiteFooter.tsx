@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 const contactItems = [
   { icon: "fas fa-phone", href: "tel:+918700003499", label: "+91 8700003499" },
-  { icon: "fas fa-envelope", href: "mailto:ppsgroupsofficeal@gmail.com", label: "ppsgroupsofficeal@gmail.com" },
+  { icon: "fas fa-envelope", href: "mailto:pawan.rawat@ppsgroupofrealty.com", label: "pawan.rawat@ppsgroupofrealty.com" },
   { icon: "fas fa-location-dot", label: "Alphathum, Sector 90, Noida" },
 ];
 
@@ -37,7 +37,11 @@ const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/", icon: "fab fa-facebook-f" },
   { label: "X", href: "https://www.x.com/", icon: "fab fa-twitter" },
   { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "fab fa-linkedin-in" },
-  { label: "WhatsApp", href: "https://www.whatsapp.com/", icon: "fab fa-whatsapp" },
+  {
+    label: "WhatsApp",
+    href: "https://api.whatsapp.com/send?phone=918700003499&text=Hello%20PPS%20Group%20of%20Realty%2C%20I%20am%20interested%20in%20buying%20a%20property.%20Please%20share%20available%20properties%2C%20pricing%2C%20and%20site%20visit%20details.",
+    icon: "fab fa-whatsapp",
+  },
 ];
 
 export default function SiteFooter() {

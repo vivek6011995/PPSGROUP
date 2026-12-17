@@ -16,7 +16,7 @@ export type ListingProperties = {
   status: string;
   category: string;
   bedrooms: number;
-  bathrooms: number;
+  bathrooms?: number;
   areaSqFt: number;
   images: string[];
 };
@@ -153,17 +153,19 @@ export default function ListingPropertiesSection({
                       </span>
                       Beds {property.bedrooms}
                     </li>
-                    <li>
-                      <span className="icon">
-                        <Image
-                          src="/assets/img/icon/bath.svg"
-                          alt=""
-                          width={16}
-                          height={16}
-                        />
-                      </span>
-                      Baths {property.bathrooms}
-                    </li>
+                    {property.bathrooms !== undefined ? (
+                      <li>
+                        <span className="icon">
+                          <Image
+                            src="/assets/img/icon/bath.svg"
+                            alt=""
+                            width={16}
+                            height={16}
+                          />
+                        </span>
+                        Baths {property.bathrooms}
+                      </li>
+                    ) : null}
                     <li>
                       <span className="icon">
                         <Image

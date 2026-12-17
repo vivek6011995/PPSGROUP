@@ -12554,7 +12554,11 @@ ul.comment-list:has(>.th-comment-item ~ .th-comment-item):first-child>.th-post-c
 }
 
 .hero-inner.hero-style1 {
-    padding: 315px 0 190px
+    padding: 315px 0 190px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
 }
 
 @media (max-width: 575px) {

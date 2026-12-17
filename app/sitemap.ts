@@ -3,7 +3,7 @@ import { categoryListingPages } from "./category-listing-data";
 import { blogArticles } from "./strings";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.SITE_URL || "https://ppsgroupnoida.com";
+  const baseUrl = process.env.SITE_URL || "https://ppsgroupofrealty.com";
   const now = new Date();
 
   const staticPages = [

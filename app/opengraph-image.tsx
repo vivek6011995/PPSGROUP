@@ -28,6 +28,8 @@ export default async function OpenGraphImage() {
         backgroundColor: "#10243a",
       }}
     >
+      {/* ImageResponse needs embedded image data rather than next/image. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={coverSrc}
         alt=""
@@ -58,6 +60,7 @@ export default async function OpenGraphImage() {
           padding: "64px 76px",
         }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={logoSrc}
           alt="PPS Group of Realty"

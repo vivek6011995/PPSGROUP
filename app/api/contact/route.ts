@@ -67,16 +67,24 @@ export async function POST(request: Request) {
     return Response.json({ message: "Please provide a valid email address." }, { status: 400 });
   }
 
-  const host = process.env.SMTP_HOST;
-  const port = Number(process.env.SMTP_PORT);
+  const host = process.env.SMTP_HOST || "smtp.hostinger.com";
+  const port = Number(process.env.SMTP_PORT || 465);
   const user = process.env.SMTP_USER;
   const password = process.env.SMTP_PASS?.replace(/\s+/g, "");
-  const recipient = process.env.CONTACT_EMAIL || process.env.CONTACT_EMAIL_TO;
+  const recipient =
+    process.env.CONTACT_EMAIL || process.env.CONTACT_EMAIL_TO || user;
   const sender = process.env.CONTACT_EMAIL_FROM || user;
 
-  if (!host || !Number.isInteger(port) || !user || !password || !recipient || !sender) {
+  if (!Number.isInteger(port) || !user || !password || !recipient || !sender) {
+    console.error("Contact email configuration is missing:", {
+      smtpUser: !user,
+      smtpPassword: !password,
+      recipient: !recipient,
+      sender: !sender,
+      smtpPort: !Number.isInteger(port),
+    });
     return Response.json(
-      { message: "Email delivery is not configured yet. Please try again later." },
+      { message: "Email delivery is temporarily unavailable. Please contact us by phone or WhatsApp." },
       { status: 503 },
     );
   }
@@ -84,7 +92,7 @@ export async function POST(request: Request) {
   const transporter = nodemailer.createTransport({
     host,
     port,
-    secure: true,
+    secure: port === 465,
     auth: { user, pass: password },
   });
 
